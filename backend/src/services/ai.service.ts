@@ -22,3 +22,5 @@ async function askGemini(prompt: string): Promise<void> {
 }
 
 askGemini("Explain TypeScript in simple terms");
+
+export default askGemini
