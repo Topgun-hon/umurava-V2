@@ -4,7 +4,7 @@ import env from './config/env.ts';
 import cors from 'cors'
 import morgan from "morgan"
 import helmet from 'helmet';
-import askGemini from './services/ai.service.ts';
+import authRouter from './routes/auth.routes.ts'
 
 const app: Application = express()
 app.use(express.json())
@@ -15,12 +15,7 @@ if(env.NODE_ENV === "development"){
     app.use(morgan("dev"))
 }
 
-app.get('/', (req,res) => {
-    res.send("Welcome to home page")
-})
-app.get('/ai', (req,res) => {
-    res.send(askGemini("Tell me what you know on typescript"))
-})
+app.use('/api/auth', authRouter)
 
 export default app
 
