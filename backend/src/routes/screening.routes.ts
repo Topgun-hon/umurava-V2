@@ -3,6 +3,8 @@ import { protectRoutes } from "../middlewares/auth.middleware.ts";
 
 const router: Router = Router()
 
-router.post('/', protectRoutes)
+router.get('/:sessionId', protectRoutes)
+router.get('/:sessionId/results', protectRoutes)
+router.post('/start', protectRoutes)
 
 export default router
