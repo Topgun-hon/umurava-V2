@@ -16,6 +16,7 @@ if(env.NODE_ENV === "development"){
 }
 
 app.use('/api/auth', authRouter)
+app.use('/api/')
 
 export default app
 
