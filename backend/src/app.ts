@@ -5,6 +5,9 @@ import cors from 'cors'
 import morgan from "morgan"
 import helmet from 'helmet';
 import authRouter from './routes/auth.routes.ts'
+import applicantsRouter from './routes/applicants.routes.ts'
+import jobsRouter from './routes/jobs.routes.ts'
+import screeningRouter from './routes/screening.routes.ts'
 
 const app: Application = express()
 app.use(express.json())
@@ -16,7 +19,9 @@ if(env.NODE_ENV === "development"){
 }
 
 app.use('/api/auth', authRouter)
-app.use('/api/')
+app.use('/api/applicants', applicantsRouter)
+app.use('/api/jobs', jobsRouter)
+app.use('/api/screening', screeningRouter)
 
 export default app
 
