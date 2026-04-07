@@ -9,18 +9,18 @@ if(!GOOGLE_API_KEY){
 }
 const genai = new GoogleGenerativeAI(GOOGLE_API_KEY);
 
-const model = genai.getGenerativeModel({ model: "gemini-1.5-pro" });
+const model = genai.getGenerativeModel({ model: "gemini-1.5-pro" }, { apiVersion: "v1" });
 
-async function askGemini(prompt: string): Promise<void> {
+async function askGemini(prompt: string): Promise<string> {
   try {
     const result = await model.generateContent(prompt);
     const response = result.response.text();
     console.log("Gemini says:", response);
+    return response;
   } catch (error) {
     console.error("Error:", error);
+    throw error;
   }
 }
-
-askGemini("Explain TypeScript in simple terms");
 
 export default askGemini

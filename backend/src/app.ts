@@ -9,6 +9,7 @@ import applicantsRouter from './routes/applicants.routes.ts'
 import jobsRouter from './routes/jobs.routes.ts'
 import screeningRouter from './routes/screening.routes.ts'
 import { errorHandler } from './middlewares/errorHundler.middleware.ts';
+import askGemini from './services/ai.service.ts';
 
 const app: Application = express()
 app.use(express.json())
@@ -23,6 +24,15 @@ app.use('/api/auth', authRouter)
 app.use('/api/applicants', applicantsRouter)
 app.use('/api/jobs', jobsRouter)
 app.use('/api/screening', screeningRouter)
+
+app.get('/', async (req, res, next) => {
+    try {
+        const answer = await askGemini("What is the meaning of life?");
+        res.send(answer);
+    } catch (error) {
+        next(error);
+    }
+})
 
 app.use(errorHandler)
 
