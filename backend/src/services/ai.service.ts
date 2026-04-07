@@ -9,7 +9,7 @@ if(!GOOGLE_API_KEY){
 }
 const genai = new GoogleGenerativeAI(GOOGLE_API_KEY);
 
-const model = genai.getGenerativeModel({ model: "gemini-2.0-flash" });
+const model = genai.getGenerativeModel({ model: "gemini-1.5-pro" });
 
 async function askGemini(prompt: string): Promise<void> {
   try {
