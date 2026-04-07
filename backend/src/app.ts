@@ -25,8 +25,7 @@ app.use('/api/jobs', jobsRouter)
 app.use('/api/screening', screeningRouter)
 
 app.use(errorHandler)
+
 export default app
-
-
 
 
