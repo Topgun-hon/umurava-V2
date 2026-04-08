@@ -11,7 +11,7 @@ export const connectDB = async (): Promise<void> => {
             throw new Error("Connection string is not available")
         }
         const conn = await mongoose.connect(DB_STRING)
-        console.log(`MONGODB Connectes Successfully at: ${conn.connection.host}`)
+        console.log(`MONGODB Connected Successfully✅ at: ${conn.connection.host}`)
         
     } catch (error) {
         console.log(error)

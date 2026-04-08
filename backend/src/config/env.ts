@@ -20,7 +20,7 @@ const env: envConfig = {
     PORT: process.env.PORT,
     NODE_ENV: "development",
     GOOGLE_API_KEY: process.env.GOOGLE_API_KEY,
-    MONGODB_URI: process.env.MONGOLDB_URL,
+    MONGODB_URI: process.env.MONGODB_URL,
     JWT_ACCESS_SECRET: process.env.JWT_ACCESS_SECRET,
     JWT_REFRESH_SECRETE: process.env.JWT_REFRESH_SECRETE,
     JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN,
