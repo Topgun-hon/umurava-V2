@@ -27,7 +27,7 @@ app.use('/api/screening', screeningRouter)
 
 app.get('/', async (req, res, next) => {
     try {
-        const answer = await askGemini("What is the meaning of life?");
+        const answer = await askGemini("Describe the future of AI in one sentence.");
         res.send(answer);
     } catch (error) {
         next(error);
